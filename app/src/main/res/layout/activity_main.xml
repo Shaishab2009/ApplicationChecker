@@ -41,7 +41,7 @@
                 android:id="@+id/tvHeaderSubtitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="নিরাপত্তা স্ক্যানার ও ডাটাবেস v2.0"
+                android:text="@string/header_subtitle"
                 android:textColor="#CBE4E8"
                 android:textSize="11sp" />
         </LinearLayout>
@@ -51,7 +51,7 @@
             style="@style/Widget.Material3.Button.TonalButton"
             android:layout_width="wrap_content"
             android:layout_height="36dp"
-            android:text="রি-স্ক্যান"
+            android:text="@string/rescan"
             android:textSize="11sp"
             app:cornerRadius="10dp" />
     </LinearLayout>
@@ -81,7 +81,7 @@
                 app:cardBackgroundColor="@color/surface_card">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center" android:padding="10dp">
                     <TextView android:id="@+id/tvCountTotal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="@color/text_primary" android:textSize="17sp" android:textStyle="bold" />
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="মোট" android:textColor="@color/text_secondary" android:textSize="11sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/stat_total" android:textColor="@color/text_secondary" android:textSize="11sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -94,7 +94,7 @@
                 app:cardBackgroundColor="@color/risk_green_bg">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center" android:padding="10dp">
                     <TextView android:id="@+id/tvCountGreen" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="@color/risk_green" android:textSize="17sp" android:textStyle="bold" />
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="সবুজ" android:textColor="@color/risk_green" android:textSize="11sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/stat_green" android:textColor="@color/risk_green" android:textSize="11sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -107,7 +107,7 @@
                 app:cardBackgroundColor="@color/risk_yellow_bg">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center" android:padding="10dp">
                     <TextView android:id="@+id/tvCountYellow" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="@color/risk_yellow" android:textSize="17sp" android:textStyle="bold" />
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="হলুদ" android:textColor="@color/risk_yellow" android:textSize="11sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/stat_yellow" android:textColor="@color/risk_yellow" android:textSize="11sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -119,7 +119,7 @@
                 app:cardBackgroundColor="@color/risk_red_bg">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center" android:padding="10dp">
                     <TextView android:id="@+id/tvCountRed" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="@color/risk_red" android:textSize="17sp" android:textStyle="bold" />
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="লাল" android:textColor="@color/risk_red" android:textSize="11sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/stat_red" android:textColor="@color/risk_red" android:textSize="11sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
@@ -154,11 +154,11 @@
                 android:layout_height="wrap_content"
                 app:singleSelection="true"
                 app:selectionRequired="true">
-                <com.google.android.material.chip.Chip android:id="@+id/chipAll" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" android:text="সব" />
-                <com.google.android.material.chip.Chip android:id="@+id/chipRed" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="লাল (ঝুঁকি)" />
-                <com.google.android.material.chip.Chip android:id="@+id/chipYellow" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="হলুদ (সতর্ক)" />
-                <com.google.android.material.chip.Chip android:id="@+id/chipGreen" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="সবুজ (নিরাপদ)" />
-                <com.google.android.material.chip.Chip android:id="@+id/chipThirdParty" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="থার্ড-পার্টি" />
+                <com.google.android.material.chip.Chip android:id="@+id/chipAll" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" android:text="@string/chip_all" />
+                <com.google.android.material.chip.Chip android:id="@+id/chipRed" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/chip_red" />
+                <com.google.android.material.chip.Chip android:id="@+id/chipYellow" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/chip_yellow" />
+                <com.google.android.material.chip.Chip android:id="@+id/chipGreen" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/chip_green" />
+                <com.google.android.material.chip.Chip android:id="@+id/chipThirdParty" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/chip_third_party" />
             </com.google.android.material.chip.ChipGroup>
         </HorizontalScrollView>
 
@@ -194,7 +194,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="অ্যাপ সেফটি ডাটাবেস (SQLite)"
+            android:text="@string/db_title"
             android:textColor="@color/text_primary"
             android:textSize="17sp"
             android:textStyle="bold" />
@@ -204,7 +204,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="ভালো: 0 • খারাপ (ডিলিট): 0 • বাকি: 0"
             android:textColor="@color/text_secondary"
             android:textSize="12sp" />
 
@@ -230,10 +229,42 @@
             android:orientation="vertical"
             android:padding="16dp">
 
+            <!-- Language Switcher -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="থিম ও ডিসপ্লে"
+                android:text="@string/language_title"
+                android:textColor="@color/text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <RadioGroup
+                android:id="@+id/rgLanguage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@color/surface_card"
+                android:padding="12dp">
+                <RadioButton
+                    android:id="@+id/rbLangBn"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/lang_bn"
+                    android:textColor="@color/text_primary" />
+                <RadioButton
+                    android:id="@+id/rbLangEn"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/lang_en"
+                    android:textColor="@color/text_primary" />
+            </RadioGroup>
+
+            <!-- Theme -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:text="@string/theme_title"
                 android:textColor="@color/text_primary"
                 android:textSize="15sp"
                 android:textStyle="bold" />
@@ -245,16 +276,17 @@
                 android:layout_marginTop="8dp"
                 android:background="@color/surface_card"
                 android:padding="12dp">
-                <RadioButton android:id="@+id/rbLight" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="লাইট থিম (উজ্জ্বল)" android:textColor="@color/text_primary" />
-                <RadioButton android:id="@+id/rbDark" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="ডার্ক থিম (রাতের জন্য)" android:textColor="@color/text_primary" />
-                <RadioButton android:id="@+id/rbSystem" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="সিস্টেম ডিফল্ট" android:textColor="@color/text_primary" />
+                <RadioButton android:id="@+id/rbLight" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/theme_light" android:textColor="@color/text_primary" />
+                <RadioButton android:id="@+id/rbDark" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/theme_dark" android:textColor="@color/text_primary" />
+                <RadioButton android:id="@+id/rbSystem" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/theme_system" android:textColor="@color/text_primary" />
             </RadioGroup>
 
+            <!-- Scan Settings -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
-                android:text="স্ক্যান সেটিংস"
+                android:text="@string/scan_settings_title"
                 android:textColor="@color/text_primary"
                 android:textSize="15sp"
                 android:textStyle="bold" />
@@ -271,7 +303,7 @@
                     android:id="@+id/swShowSystem"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="সিস্টেম অ্যাপগুলো তালিকায় দেখাও"
+                    android:text="@string/show_system_apps"
                     android:textColor="@color/text_primary" />
 
                 <com.google.android.material.switchmaterial.SwitchMaterial
@@ -279,7 +311,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="থার্ড-পার্টি অ্যাপে কড়া সতর্কতা (লাল)"
+                    android:text="@string/strict_third_party"
                     android:textColor="@color/text_primary" />
             </LinearLayout>
 
@@ -288,13 +320,14 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                android:text="ডাটাবেস রিসেট করুন"
+                android:text="@string/db_reset"
                 android:backgroundTint="@color/risk_red"
+                android:textColor="@android:color/white"
                 app:cornerRadius="10dp" />
         </LinearLayout>
     </ScrollView>
 
-    <!-- Tab 4: About -->
+    <!-- Tab 4: About (no install instructions) -->
     <ScrollView
         android:id="@+id/tabAbout"
         android:layout_width="match_parent"
@@ -316,7 +349,7 @@
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp" android:gravity="center_horizontal">
                     <ImageView android:layout_width="64dp" android:layout_height="64dp" android:src="@drawable/ic_app_logo" android:contentDescription="@string/app_name" />
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/app_name" android:textColor="@color/text_primary" android:textSize="20sp" android:textStyle="bold" />
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ভার্সন 2.0.0 • ১০০% অফলাইন ও নিরাপদ" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/about_version" android:textColor="@color/text_secondary" android:textSize="12sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -327,10 +360,10 @@
                 app:cardCornerRadius="14dp"
                 app:cardBackgroundColor="@color/surface_card">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="রঙের অর্থ (নিরাপত্তা সূচক)" android:textColor="@color/text_primary" android:textSize="15sp" android:textStyle="bold" />
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textColor="@color/risk_red" android:textSize="13sp" android:text="• লাল (ঝুঁকিপূর্ণ): থার্ড-পার্টি উৎস + বিপজ্জনক পারমিশন, Accessibility + SMS, বা অপ্রয়োজনীয় এক্সট্রা পারমিশন।" />
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textColor="@color/risk_yellow" android:textSize="13sp" android:text="• হলুদ (হালকা সতর্ক): সাধারণ থার্ড-পার্টি অ্যাপ অথবা প্লে স্টোর অ্যাপ যেখানে কিছু সংবেদনশীল পারমিশন আছে।" />
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textColor="@color/risk_green" android:textSize="13sp" android:text="• সবুজ (নিরাপদ): Google Play Store বা সিস্টেম অ্যাপ এবং কোনো ঝুঁকিপূর্ণ পারমিশন নেই।" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/about_legend_title" android:textColor="@color/text_primary" android:textSize="15sp" android:textStyle="bold" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textColor="@color/risk_green" android:textSize="13sp" android:text="@string/about_legend_green" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textColor="@color/risk_yellow" android:textSize="13sp" android:text="@string/about_legend_yellow" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textColor="@color/risk_red" android:textSize="13sp" android:text="@string/about_legend_red" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -341,8 +374,8 @@
                 app:cardCornerRadius="14dp"
                 app:cardBackgroundColor="@color/surface_card">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="গোপনীয়তা নিশ্চয়তা" android:textColor="@color/text_primary" android:textSize="15sp" android:textStyle="bold" />
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textColor="@color/text_secondary" android:textSize="13sp" android:text="এই অ্যাপটি কোনো ইন্টারনেট পারমিশন ব্যবহার করে না। আপনার ফোনের অ্যাপ তালিকা ও ডাটাবেস সম্পূর্ণ আপনার ফোনেই সংরক্ষিত থাকে।" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/about_privacy_title" android:textColor="@color/text_primary" android:textSize="15sp" android:textStyle="bold" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textColor="@color/text_secondary" android:textSize="13sp" android:text="@string/about_privacy_body" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>

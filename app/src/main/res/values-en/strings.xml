@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Application Checker</string>
+    <string name="header_subtitle">Trust Score Scanner &amp; Database v2.1</string>
     <string name="nav_scan">Scan</string>
     <string name="nav_database">Database</string>
     <string name="nav_settings">Settings</string>
@@ -9,12 +10,63 @@
     <string name="uninstall_app">Delete / Uninstall App</string>
     <string name="open_settings">App Info &amp; Permissions</string>
     <string name="rescan">Rescan</string>
+
+    <string name="stat_total">Total</string>
+    <string name="stat_green">Safe</string>
+    <string name="stat_yellow">Caution</string>
+    <string name="stat_red">Risky</string>
+
+    <string name="chip_all">All</string>
+    <string name="chip_red">High risk</string>
+    <string name="chip_yellow">Caution</string>
+    <string name="chip_green">Safe</string>
+    <string name="chip_third_party">Third-party</string>
+
+    <string name="db_title">App Safety Database (SQLite)</string>
+    <string name="db_reset">Reset Database</string>
+    <string name="db_reset_done">Database has been reset.</string>
+    <string name="db_save_label">Save your verdict for this app:</string>
+    <string name="btn_mark_good">Trusted (Good)</string>
+    <string name="btn_mark_bad">Risky (Delete)</string>
+    <string name="saved_good">Saved as \'Trusted\' in database.</string>
+    <string name="saved_bad">Saved as \'Risky (Delete)\' in database.</string>
+
     <string name="theme_title">Theme &amp; Display</string>
     <string name="theme_light">Light Theme</string>
     <string name="theme_dark">Dark Theme</string>
     <string name="theme_amoled">AMOLED Dark (Pure Black)</string>
     <string name="theme_system">System Default</string>
+
     <string name="language_title">Language</string>
     <string name="lang_bn">বাংলা (Bangla)</string>
     <string name="lang_en">English</string>
+
+    <string name="scan_settings_title">Scan Settings</string>
+    <string name="show_system_apps">Show system apps in list</string>
+    <string name="strict_third_party">Strict warning for third-party apps (Red)</string>
+
+    <string name="detail_title">Security Report</string>
+    <string name="trust_score_title">Trust score</string>
+    <string name="trust_checks_header">Checks</string>
+    <string name="no_change">No change</string>
+    <string name="not_checked_title">Not checked</string>
+    <string name="not_checked_subtitle">Left out of the score, not counted against the app:</string>
+    <string name="not_checked_items">Code packer, Trackers, VirusTotal</string>
+
+    <string name="reasons_header">Summary</string>
+    <string name="extra_header">Unexpected / Extra Permissions</string>
+    <string name="extra_none">No unexpected extra permissions detected.</string>
+    <string name="all_perms_header">All Permissions (A to Z)</string>
+    <string name="perm_extra_tag">[Extra]</string>
+    <string name="perm_status_label">Status:</string>
+    <string name="perm_granted">Granted</string>
+    <string name="perm_denied">Denied</string>
+
+    <string name="about_version">Version 2.1.0 • 100% Offline &amp; Private</string>
+    <string name="about_legend_title">Trust Score &amp; Colors</string>
+    <string name="about_legend_green">• Green / Safe (75–100): Official store or system app with valid signature and no dangerous combinations.</string>
+    <string name="about_legend_yellow">• Yellow / Caution (45–74): Third-party source, older target API, or notable special access. Check details before deciding.</string>
+    <string name="about_legend_red">• Red / High risk (0–44): Debug build/key, risky combinations like Accessibility + SMS, or multiple serious warnings.</string>
+    <string name="about_privacy_title">Privacy Guarantee</string>
+    <string name="about_privacy_body">This app does not use internet permission. Your app list and saved verdicts stay completely on your device.</string>
 </resources>

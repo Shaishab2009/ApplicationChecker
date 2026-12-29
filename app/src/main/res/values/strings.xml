@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">অ্যাপ্লিকেশন চেকার</string>
+    <string name="header_subtitle">ট্রাস্ট স্কোর স্ক্যানার ও ডাটাবেস v2.1</string>
     <string name="nav_scan">স্ক্যান</string>
     <string name="nav_database">ডাটাবেস</string>
     <string name="nav_settings">সেটিংস</string>
@@ -9,12 +10,63 @@
     <string name="uninstall_app">অ্যাপ ডিলিট / আনইনস্টল করুন</string>
     <string name="open_settings">অ্যাপ ইনফো ও পারমিশন</string>
     <string name="rescan">রি-স্ক্যান</string>
+
+    <string name="stat_total">মোট</string>
+    <string name="stat_green">নিরাপদ</string>
+    <string name="stat_yellow">সতর্ক</string>
+    <string name="stat_red">ঝুঁকিপূর্ণ</string>
+
+    <string name="chip_all">সব</string>
+    <string name="chip_red">লাল (ঝুঁকি)</string>
+    <string name="chip_yellow">হলুদ (সতর্ক)</string>
+    <string name="chip_green">সবুজ (নিরাপদ)</string>
+    <string name="chip_third_party">থার্ড-পার্টি</string>
+
+    <string name="db_title">অ্যাপ সেফটি ডাটাবেস (SQLite)</string>
+    <string name="db_reset">ডাটাবেস রিসেট করুন</string>
+    <string name="db_reset_done">ডাটাবেস রিসেট করা হয়েছে।</string>
+    <string name="db_save_label">ডাটাবেসে এই অ্যাপের সিদ্ধান্ত সেভ করুন:</string>
+    <string name="btn_mark_good">ভালো (নিরাপদ)</string>
+    <string name="btn_mark_bad">খারাপ (ডিলিট)</string>
+    <string name="saved_good">ডাটাবেসে \'ভালো (নিরাপদ)\' হিসেবে সেভ হয়েছে।</string>
+    <string name="saved_bad">ডাটাবেসে \'খারাপ (ডিলিট)\' হিসেবে সেভ হয়েছে।</string>
+
     <string name="theme_title">থিম ও ডিসপ্লে</string>
     <string name="theme_light">লাইট থিম (উজ্জ্বল)</string>
     <string name="theme_dark">ডার্ক থিম (রাতের জন্য)</string>
     <string name="theme_amoled">AMOLED ডার্ক (পিওর ব্ল্যাক)</string>
     <string name="theme_system">সিস্টেম ডিফল্ট</string>
+
     <string name="language_title">ভাষা (Language)</string>
     <string name="lang_bn">বাংলা (Bangla)</string>
     <string name="lang_en">English</string>
+
+    <string name="scan_settings_title">স্ক্যান সেটিংস</string>
+    <string name="show_system_apps">সিস্টেম অ্যাপগুলো তালিকায় দেখাও</string>
+    <string name="strict_third_party">থার্ড-পার্টি অ্যাপে কড়া সতর্কতা (লাল)</string>
+
+    <string name="detail_title">বিস্তারিত নিরাপত্তা রিপোর্ট</string>
+    <string name="trust_score_title">ট্রাস্ট স্কোর</string>
+    <string name="trust_checks_header">যাচাইসমূহ</string>
+    <string name="no_change">পরিবর্তন নেই</string>
+    <string name="not_checked_title">যাচাই করা হয়নি</string>
+    <string name="not_checked_subtitle">স্কোর থেকে বাদ দেওয়া হয়েছে, অ্যাপের বিরুদ্ধে ধরা হয়নি:</string>
+    <string name="not_checked_items">Code packer, Trackers, VirusTotal</string>
+
+    <string name="reasons_header">সতর্কতার সারাংশ</string>
+    <string name="extra_header">অতিরিক্ত / অপ্রয়োজনীয় পারমিশন</string>
+    <string name="extra_none">কোনো অপ্রয়োজনীয় অতিরিক্ত পারমিশন শনাক্ত হয়নি।</string>
+    <string name="all_perms_header">সব পারমিশন (A to Z)</string>
+    <string name="perm_extra_tag">[এক্সট্রা]</string>
+    <string name="perm_status_label">স্ট্যাটাস:</string>
+    <string name="perm_granted">চালু</string>
+    <string name="perm_denied">বন্ধ</string>
+
+    <string name="about_version">ভার্সন 2.1.0 • ১০০% অফলাইন ও নিরাপদ</string>
+    <string name="about_legend_title">ট্রাস্ট স্কোর ও রঙের অর্থ</string>
+    <string name="about_legend_green">• সবুজ / নিরাপদ (75–100): Play Store বা অফিসিয়াল স্টোরের অ্যাপ, বৈধ সিগনেচার এবং কোনো গুরুতর ঝুঁকিপূর্ণ কম্বিনেশন নেই।</string>
+    <string name="about_legend_yellow">• হলুদ / সতর্ক (45–74): থার্ড-পার্টি উৎস, পুরোনো Android API বা অতিরিক্ত বিশেষ অ্যাক্সেস রয়েছে। বিস্তারিত দেখে সিদ্ধান্ত নিন।</string>
+    <string name="about_legend_red">• লাল / উচ্চ ঝুঁকি (0–44): Debug বিল্ড/কি, Accessibility + SMS-এর মতো বিপজ্জনক কম্বিনেশন বা একাধিক গুরুতর সতর্কতা।</string>
+    <string name="about_privacy_title">গোপনীয়তা নিশ্চয়তা</string>
+    <string name="about_privacy_body">এই অ্যাপটি কোনো ইন্টারনেট পারমিশন ব্যবহার করে না। আপনার ফোনের অ্যাপ তালিকা ও ডাটাবেস সম্পূর্ণ আপনার ফোনেই সংরক্ষিত থাকে।</string>
 </resources>

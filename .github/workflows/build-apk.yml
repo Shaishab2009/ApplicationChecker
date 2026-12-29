@@ -38,18 +38,18 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ApplicationChecker-v2-APK
+          name: ApplicationChecker-v2.1.0-APK
           path: app/build/outputs/apk/debug/app-debug.apk
 
       - name: Publish APK to GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk ApplicationChecker-v2.0.0.apk
-          if gh release view v2.0.0 > /dev/null 2>&1; then
-            gh release upload v2.0.0 ApplicationChecker-v2.0.0.apk --clobber
+          cp app/build/outputs/apk/debug/app-debug.apk ApplicationChecker-v2.1.0.apk
+          if gh release view v2.1.0 > /dev/null 2>&1; then
+            gh release upload v2.1.0 ApplicationChecker-v2.1.0.apk --clobber
           else
-            gh release create v2.0.0 ApplicationChecker-v2.0.0.apk \
-              --title "Application Checker v2.0.0" \
-              --notes "অ্যাপ্লিকেশন চেকার v2.0.0 — Debug APK build generated automatically via GitHub Actions."
+            gh release create v2.1.0 ApplicationChecker-v2.1.0.apk \
+              --title "Application Checker v2.1.0" \
+              --notes "অ্যাপ্লিকেশন চেকার v2.1.0 — Trust Score breakdown UI, smarter low-false-positive risk analysis, and in-app Bangla/English language switching."
           fi

@@ -24,8 +24,12 @@ class MainActivity : AppCompatActivity() {
     private lateinit var dbAdapter: AppAdapter
     private var allApps: List<AppScanResult> = emptyList()
 
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(LocaleHelper.wrap(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
-        val prefs = getSharedPreferences("checker_prefs", Context.MODE_PRIVATE)
+        val prefs = getSharedPreferences(LocaleHelper.PREFS_NAME, Context.MODE_PRIVATE)
         applyThemeMode(prefs.getInt("theme_mode", AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM))
 
         super.onCreate(savedInstanceState)
@@ -43,6 +47,12 @@ class MainActivity : AppCompatActivity() {
 
         setupSettings(prefs)
         setupNavigation()
+
+        // Restore active tab after language switch recreate()
+        val restoreTab = intent.getIntExtra("restore_tab", 0)
+        if (restoreTab != 0) {
+            binding.bottomNav.selectedItemId = restoreTab
+        }
 
         binding.btnRescan.setOnClickListener { runScan() }
         binding.chipGroupFilters.setOnCheckedStateChangeListener { _, _ -> applyFilters() }
@@ -81,6 +91,23 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupSettings(prefs: android.content.SharedPreferences) {
+        // Language selector (Bangla / English)
+        val currentLang = LocaleHelper.getLanguage(this)
+        if (currentLang == LocaleHelper.LANG_EN) {
+            binding.rbLangEn.isChecked = true
+        } else {
+            binding.rbLangBn.isChecked = true
+        }
+        binding.rgLanguage.setOnCheckedChangeListener { _, checkedId ->
+            val newLang = if (checkedId == R.id.rbLangEn) LocaleHelper.LANG_EN else LocaleHelper.LANG_BN
+            if (newLang != LocaleHelper.getLanguage(this)) {
+                LocaleHelper.setLanguage(this, newLang)
+                intent.putExtra("restore_tab", R.id.nav_settings)
+                recreate()
+            }
+        }
+
+        // Theme selector
         when (prefs.getInt("theme_mode", AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)) {
             AppCompatDelegate.MODE_NIGHT_NO -> binding.rbLight.isChecked = true
             AppCompatDelegate.MODE_NIGHT_YES -> binding.rbDark.isChecked = true
@@ -113,7 +140,7 @@ class MainActivity : AppCompatActivity() {
             allApps.forEach { it.verdict = UserVerdict.UNKNOWN }
             applyFilters()
             refreshDatabaseTab()
-            Toast.makeText(this, "ডাটাবেস রিসেট করা হয়েছে।", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.db_reset_done), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -122,7 +149,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun runScan() {
-        val prefs = getSharedPreferences("checker_prefs", Context.MODE_PRIVATE)
+        val prefs = getSharedPreferences(LocaleHelper.PREFS_NAME, Context.MODE_PRIVATE)
         val showSystem = prefs.getBoolean("show_system", false)
         val strict = prefs.getBoolean("strict_third_party", false)
 
@@ -160,11 +187,16 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun refreshDatabaseTab() {
+        val isEn = LocaleHelper.isEnglish(this)
         val records = db.getAllRecords()
         val good = records.count { it.verdict == UserVerdict.GOOD }
         val bad = records.count { it.verdict == UserVerdict.BAD }
         val pending = records.count { it.verdict == UserVerdict.UNKNOWN }
-        binding.tvDbSummary.text = "মোট: ${records.size} • ভালো: $good • খারাপ (ডিলিট): $bad • বাকি: $pending"
+        binding.tvDbSummary.text = if (isEn) {
+            "Total: ${records.size} • Trusted: $good • Risky (Delete): $bad • Pending: $pending"
+        } else {
+            "মোট: ${records.size} • ভালো: $good • খারাপ (ডিলিট): $bad • বাকি: $pending"
+        }
         dbAdapter.submitList(allApps.sortedByDescending { it.verdict == UserVerdict.BAD })
     }
 }

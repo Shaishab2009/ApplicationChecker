@@ -3,16 +3,25 @@
     <color name="primary">#145F73</color>
     <color name="primary_dark">#0A2C36</color>
     <color name="accent">#2EC4B6</color>
-    <color name="bg_screen">#0E171D</color>
-    <color name="surface_card">#16222B</color>
-    <color name="text_primary">#EBF2F5</color>
-    <color name="text_secondary">#9FB2BF</color>
-    <color name="divider">#253642</color>
+    <color name="bg_screen">#121318</color>
+    <color name="surface_card">#1D1E24</color>
+    <color name="text_primary">#F1F2F6</color>
+    <color name="text_secondary">#A0A3AD</color>
+    <color name="divider">#2C2E36</color>
 
     <color name="risk_red">#FCA5A5</color>
     <color name="risk_red_bg">#3B1616</color>
-    <color name="risk_yellow">#FDE68A</color>
-    <color name="risk_yellow_bg">#3B2B10</color>
+    <color name="risk_yellow">#FCD34D</color>
+    <color name="risk_yellow_bg">#3F310A</color>
     <color name="risk_green">#6EE7B7</color>
     <color name="risk_green_bg">#0F3326</color>
+
+    <color name="pill_neutral_bg">#2E3039</color>
+    <color name="pill_neutral_text">#C7C9D1</color>
+    <color name="pill_warn_bg">#5A4207</color>
+    <color name="pill_warn_text">#FBBF24</color>
+    <color name="pill_danger_bg">#5C1919</color>
+    <color name="pill_danger_text">#FCA5A5</color>
+    <color name="trust_badge_bg">#2D303A</color>
+    <color name="trust_badge_text">#D1D4DC</color>
 </resources>

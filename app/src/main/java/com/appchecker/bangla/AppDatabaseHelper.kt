@@ -10,7 +10,7 @@ class AppDatabaseHelper(context: Context) :
 
     companion object {
         private const val DB_NAME = "app_checker_v2.db"
-        private const val DB_VERSION = 1
+        private const val DB_VERSION = 2
         private const val TABLE = "apps"
     }
 
@@ -21,7 +21,7 @@ class AppDatabaseHelper(context: Context) :
                 package_name TEXT PRIMARY KEY,
                 app_name TEXT NOT NULL,
                 risk_level TEXT NOT NULL,
-                risk_score INTEGER NOT NULL,
+                trust_score INTEGER NOT NULL,
                 source TEXT NOT NULL,
                 extra_count INTEGER NOT NULL,
                 verdict TEXT NOT NULL DEFAULT 'UNKNOWN',
@@ -32,8 +32,21 @@ class AppDatabaseHelper(context: Context) :
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        db.execSQL("DROP TABLE IF EXISTS $TABLE")
-        onCreate(db)
+        if (oldVersion < 2) {
+            db.execSQL("ALTER TABLE $TABLE RENAME TO apps_old")
+            onCreate(db)
+            db.execSQL(
+                """
+                INSERT INTO $TABLE (package_name, app_name, risk_level, trust_score, source, extra_count, verdict, last_scanned)
+                SELECT package_name, app_name, risk_level, MAX(0, 100 - risk_score), source, extra_count, verdict, last_scanned
+                FROM apps_old
+                """.trimIndent()
+            )
+            db.execSQL("DROP TABLE IF EXISTS apps_old")
+        } else {
+            db.execSQL("DROP TABLE IF EXISTS $TABLE")
+            onCreate(db)
+        }
     }
 
     fun upsertScan(result: AppScanResult) {
@@ -43,8 +56,8 @@ class AppDatabaseHelper(context: Context) :
             put("package_name", result.packageName)
             put("app_name", result.appName)
             put("risk_level", result.riskLevel.name)
-            put("risk_score", result.riskScore)
-            put("source", result.installSourceType.labelBn)
+            put("trust_score", result.trustScore)
+            put("source", result.installSourceType.name)
             put("extra_count", result.extraCount)
             put("verdict", existing.code)
             put("last_scanned", System.currentTimeMillis())
@@ -72,7 +85,7 @@ class AppDatabaseHelper(context: Context) :
     fun getAllRecords(): List<DbAppRecord> {
         val list = mutableListOf<DbAppRecord>()
         val cursor = readableDatabase.rawQuery(
-            "SELECT package_name, app_name, risk_level, risk_score, source, extra_count, verdict, last_scanned FROM $TABLE ORDER BY risk_score DESC",
+            "SELECT package_name, app_name, risk_level, trust_score, source, extra_count, verdict, last_scanned FROM $TABLE ORDER BY trust_score ASC",
             null
         )
         cursor.use {
@@ -82,7 +95,7 @@ class AppDatabaseHelper(context: Context) :
                         packageName = it.getString(0),
                         appName = it.getString(1),
                         riskLevel = it.getString(2),
-                        riskScore = it.getInt(3),
+                        trustScore = it.getInt(3),
                         source = it.getString(4),
                         extraCount = it.getInt(5),
                         verdict = UserVerdict.fromCode(it.getString(6)),
