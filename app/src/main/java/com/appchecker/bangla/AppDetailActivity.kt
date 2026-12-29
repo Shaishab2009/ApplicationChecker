@@ -41,13 +41,11 @@ class AppDetailActivity : AppCompatActivity() {
         binding.tvRiskBanner.setTextColor(tc)
         binding.tvRiskBanner.setBackgroundColor(bc)
 
-        binding.tvReasons.text = app.reasonsBn.joinToString("
-") { "• $it" }
+        binding.tvReasons.text = app.reasonsBn.joinToString("\n") { "• $it" }
         binding.tvExtraBody.text = if (app.extraPermissions.isEmpty()) {
             "কোনো অপ্রয়োজনীয় অতিরিক্ত পারমিশন শনাক্ত হয়নি।"
         } else {
-            app.extraPermissions.joinToString("
-") { "• $it (অ্যাপের কাজের সাথে অসামঞ্জস্যপূর্ণ হতে পারে)" }
+            app.extraPermissions.joinToString("\n") { "• $it (অ্যাপের কাজের সাথে অসামঞ্জস্যপূর্ণ হতে পারে)" }
         }
 
         binding.btnMarkGood.setOnClickListener {
@@ -102,8 +100,7 @@ class AppDetailActivity : AppCompatActivity() {
                 setTextColor(ContextCompat.getColor(this@AppDetailActivity, R.color.text_primary))
             }
             val desc = TextView(this).apply {
-                text = "${p.descriptionBn}
-স্ট্যাটাস: ${if (p.isGranted) "চালু" else "বন্ধ"} • ${p.fullName}"
+                text = "${p.descriptionBn}\nস্ট্যাটাস: ${if (p.isGranted) "চালু" else "বন্ধ"} • ${p.fullName}"
                 textSize = 11f
                 setTextColor(ContextCompat.getColor(this@AppDetailActivity, R.color.text_secondary))
             }
